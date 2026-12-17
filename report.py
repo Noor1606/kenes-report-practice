@@ -2,6 +2,7 @@
 # מריצים: python3 report.py
 import json
 from datetime import date, datetime
+from report_lib import count_names
 
 
 def make_report():
@@ -56,12 +57,7 @@ def make_report():
     if len(late) > 5:
         print("   ועוד", len(late) - 5)
     print()
-    counts = {}
-    for r in rows:
-        if r["name"] in counts:
-            counts[r["name"]] = counts[r["name"]] + 1
-        else:
-            counts[r["name"]] = 1
+    counts = count_names(rows)
     print("כתבו יותר מפעם אחת:")
     for n in sorted(counts, key=lambda x: -counts[x]):
         if counts[n] > 1:
