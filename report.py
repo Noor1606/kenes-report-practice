@@ -2,7 +2,7 @@
 # מריצים: python3 report.py
 import json
 from datetime import date, datetime
-from report_lib import count_names
+from report_lib import count_names, render_html
 
 
 def make_report():
@@ -62,6 +62,10 @@ def make_report():
     for n in sorted(counts, key=lambda x: -counts[x]):
         if counts[n] > 1:
             print("  ", n, counts[n])
+    page = render_html(counts)
+    out = open("report.html", "w", encoding="utf-8")
+    out.write(page)
+    out.close()
 
 
 make_report()

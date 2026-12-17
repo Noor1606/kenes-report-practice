@@ -1,7 +1,6 @@
 import unittest
 
-from report_lib import count_names
-
+from report_lib import count_names, render_html
 
 class TestCountNames(unittest.TestCase):
     def test_same_name_with_extra_space(self):
